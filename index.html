@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadik Rahman — AI / Software Engineer</title>
+    <meta name="description" content="Shadik Rahman, AI / software engineer from Sylhet, Bangladesh. Builds Flutter and React apps, REST APIs and RAG pipelines. Codeforces Specialist and ICPC Dhaka Regionalist." />
+    <meta name="author" content="MD. Shadikur Rahman Shadik" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shadik Rahman — AI / Software Engineer" />
+    <meta property="og:description" content="Flutter and React apps, REST APIs and RAG pipelines. Codeforces Specialist and ICPC Dhaka Regionalist." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Pick the theme before first paint: saved choice, else the system setting.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+/* Theme: set on <html data-theme> by the inline script in index.html before first paint */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --sunk: #f3f3f1;
+  --fg: #0a0a0a;
+  --body: #3f3f46;
+  --muted: #5c5c66;
+  --faint: #cfcfd4;
+  --line: #e4e4e7;
+  --accent: #1f4fe0;
+  --onaccent: #ffffff;
+  --navbg: rgba(250, 250, 249, 0.82);
+  --btnbg: #0a0a0a;
+  --btnfg: #ffffff;
+  --ph: #ecebe8;
+  --phline: #dcdad5;
+  --ok: #16a34a;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #131316;
+  --sunk: #18181b;
+  --fg: #fafaf9;
+  --body: #d4d4d8;
+  --muted: #a1a1aa;
+  --faint: #38383f;
+  --line: #26262b;
+  --accent: #8ea6ff;
+  --onaccent: #0b0b0c;
+  --navbg: rgba(11, 11, 12, 0.78);
+  --btnbg: #fafaf9;
+  --btnfg: #0a0a0a;
+  --ph: #1b1b1f;
+  --phline: #2c2c32;
+  --ok: #4ade80;
+}
+html {
+  background: var(--bg);
+  transition: background-color 0.35s ease;
+}
+body {
+  overflow-x: hidden;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--btnbg);
+  color: var(--btnfg);
+  text-decoration: none;
+  font-size: 14px;
+}
+.skip:focus {
+  top: 12px;
+}
