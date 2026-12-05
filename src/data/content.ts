@@ -97,8 +97,8 @@ export const EXPERIENCE: { group: string; items: Entry[] }[] = [
     items: [
       { when: 'Dec 2026 — Now', title: 'Co-founder · Doddle 3D', text: 'Design the 3D models and handle marketing.' },
       { when: 'Nov 2026 — Now', title: 'Software Engineer · DoddleSoft', href: 'https://www.doddle.software/' },
-      { when: 'May 2025 — Now', title: 'Mentor, Developer Team · BDApps Sylhet Region', text: 'Guide Campus Ambassadors, She Squad leaders and developers building web and Android apps, and train them on bdApps API integration, hosting and cloud deployment.' },
-      { when: 'Feb 2024 — Jan 2025', title: 'Campus Ambassador · BdApps', text: 'Promoted the bdApps platform among students and helped peers with API integration and app deployment.' },
+      { when: 'May 2025 — Now', title: 'Mentor, Developer Team · BDApps Sylhet Region', href: 'https://www.linkedin.com/company/bdapps/posts/?feedView=all', text: 'Guide Campus Ambassadors, She Squad leaders and developers building web and Android apps, and train them on bdApps API integration, hosting and cloud deployment.' },
+      { when: 'Feb 2024 — Jan 2025', title: 'Campus Ambassador · BdApps', href: 'https://www.linkedin.com/company/bdapps/posts/?feedView=all', text: 'Promoted the bdApps platform among students and helped peers with API integration and app deployment.' },
     ],
   },
   {
