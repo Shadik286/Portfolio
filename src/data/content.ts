@@ -104,9 +104,9 @@ export const EXPERIENCE: { group: string; items: Entry[] }[] = [
   {
     group: 'Leadership',
     items: [
-      { when: 'Sep 2025 — Aug 2026', title: 'General Secretary · SEC Programming Club', text: 'Also Management Coordinator of the CSE Society at Sylhet Engineering College.' },
-      { when: 'Feb 2025 — Nov 2025', title: 'Joint Secretary & CP Trainer · SEC Programming Club', text: 'Trained the intermediate group of competitive programmers.' },
-      { when: 'Feb 2023 — Feb 2024', title: 'CP Trainer · SEC Programming Club', text: 'Taught beginners and organised workshops and on-site contests.' },
+      { when: 'Sep 2025 — Aug 2026', title: 'General Secretary · SEC Programming Club', href: 'https://www.facebook.com/SECProgrammingClub', text: 'Also Management Coordinator of the CSE Society at Sylhet Engineering College.' },
+      { when: 'Feb 2025 — Nov 2025', title: 'Joint Secretary & CP Trainer · SEC Programming Club', href: 'https://www.facebook.com/SECProgrammingClub', text: 'Trained the intermediate group of competitive programmers.' },
+      { when: 'Feb 2023 — Feb 2024', title: 'CP Trainer · SEC Programming Club', href: 'https://www.facebook.com/SECProgrammingClub', text: 'Taught beginners and organised workshops and on-site contests.' },
     ],
   },
   {
