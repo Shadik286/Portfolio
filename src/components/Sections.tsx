@@ -22,20 +22,26 @@ function Row({ e }: { e: Entry }) {
 function XpRow({ e, i }: { e: Entry; i: number }) {
   const [role, org = ''] = e.title.split(' · ');
   return (
-    <div className="xrow tx" tabIndex={0} style={vars({ '--i': i % 2 })}>
+    <div className="xrow tx" tabIndex={e.text ? 0 : undefined} style={vars({ '--i': i % 2 })}>
       <div className="xrow-head">
         <span className="x-role">{role}</span>
         <span className="x-org">{org}</span>
         <span className="mono x-when">{e.when}</span>
-        <svg className="x-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        {e.text ? (
+          <svg className="x-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        ) : (
+          <span aria-hidden="true" />
+        )}
       </div>
-      <div className="xrow-more">
-        <div>
-          <p>{e.text}</p>
+      {e.text && (
+        <div className="xrow-more">
+          <div>
+            <p>{e.text}</p>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -44,7 +50,7 @@ export function Experience() {
   return (
     <section id="experience" className="wrap sec split sec-split">
       <SectionHead num="02" label="Experience" title="Where I've *worked.*">
-        <p className="lead tx head-lead">Mentoring developers at bdApps, and helping run the programming club at Sylhet Engineering College.</p>
+        <p className="lead tx head-lead">Software engineer at DoddleSoft and co-founder of Doddle 3D, while mentoring developers at bdApps.</p>
       </SectionHead>
       <div className="list">
         {EXPERIENCE.map((g) => (
