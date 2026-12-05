@@ -85,15 +85,18 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** `text` is optional for Experience rows: a row without it shows no chevron and doesn't expand. */
-export type Entry = { when: string; title: string; text?: string };
+/**
+ * `text` is optional for Experience rows: a row without it shows no chevron and doesn't expand.
+ * `href` makes the organisation name in an Experience row a link.
+ */
+export type Entry = { when: string; title: string; text?: string; href?: string };
 
 export const EXPERIENCE: { group: string; items: Entry[] }[] = [
   {
     group: 'Work',
     items: [
       { when: 'Dec 2026 — Now', title: 'Co-founder · Doddle 3D', text: 'Design the 3D models and handle marketing.' },
-      { when: 'Nov 2026 — Now', title: 'Software Engineer · DoddleSoft' },
+      { when: 'Nov 2026 — Now', title: 'Software Engineer · DoddleSoft', href: 'https://www.doddle.software/' },
       { when: 'May 2025 — Now', title: 'Mentor, Developer Team · BDApps Sylhet Region', text: 'Guide Campus Ambassadors, She Squad leaders and developers building web and Android apps, and train them on bdApps API integration, hosting and cloud deployment.' },
       { when: 'Feb 2024 — Jan 2025', title: 'Campus Ambassador · BdApps', text: 'Promoted the bdApps platform among students and helped peers with API integration and app deployment.' },
     ],

@@ -25,7 +25,15 @@ function XpRow({ e, i }: { e: Entry; i: number }) {
     <div className="xrow tx" tabIndex={e.text ? 0 : undefined} style={vars({ '--i': i % 2 })}>
       <div className="xrow-head">
         <span className="x-role">{role}</span>
-        <span className="x-org">{org}</span>
+        <span className="x-org">
+          {e.href ? (
+            <a {...ext(e.href)} className="ul">
+              {org} ↗
+            </a>
+          ) : (
+            org
+          )}
+        </span>
         <span className="mono x-when">{e.when}</span>
         {e.text ? (
           <svg className="x-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
