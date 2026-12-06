@@ -1,41 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
-import { ABOUT_TEXT, CP_PROFILES, EXPERIENCE, FACTS, FULL_NAME, LINKS, NAME, RESEARCH, RESULTS, SKILLS, STATEMENT } from '../data/content';
-import type { Entry } from '../data/content';
+import { ABOUT, CONTACT, CONTESTS, EXPERIENCE, LINKS, RESEARCH, SITE, SKILLS, TEL, num } from '../data/content';
+import type { Paper, XpItem } from '../data/content';
 import { ArrowUpRight, Label, Letters, Roll, SectionHead } from './ui';
 import { ext, vars } from '../lib/dom';
 
 const YEAR = new Date().getFullYear();
 
-function Row({ e }: { e: Entry }) {
+function Row({ e }: { e: Paper }) {
   return (
     <div className="row">
-      <span className="mono tx row-when">{e.when}</span>
+      <span className="mono tx row-when">{e.status}</span>
       <div className="tx row-main" style={vars({ '--i': 1 })}>
         <h3>{e.title}</h3>
-        <p>{e.text}</p>
+        <p>{e.description}</p>
       </div>
     </div>
   );
 }
 
 /** Compact row: role · org · dates. The description slides open on hover or keyboard focus. */
-function XpRow({ e, i }: { e: Entry; i: number }) {
-  const [role, org = ''] = e.title.split(' · ');
+function XpRow({ e, i }: { e: XpItem; i: number }) {
   return (
-    <div className="xrow tx" tabIndex={e.text ? 0 : undefined} style={vars({ '--i': i % 2 })}>
+    <div className="xrow tx" tabIndex={e.description ? 0 : undefined} style={vars({ '--i': i % 2 })}>
       <div className="xrow-head">
-        <span className="x-role">{role}</span>
+        <span className="x-role">{e.role}</span>
         <span className="x-org">
           {e.href ? (
             <a {...ext(e.href)} className="ul">
-              {org} ↗
+              {e.org} ↗
             </a>
           ) : (
-            org
+            e.org
           )}
         </span>
-        <span className="mono x-when">{e.when}</span>
-        {e.text ? (
+        <span className="mono x-when">{e.dates}</span>
+        {e.description ? (
           <svg className="x-chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -43,10 +42,10 @@ function XpRow({ e, i }: { e: Entry; i: number }) {
           <span aria-hidden="true" />
         )}
       </div>
-      {e.text && (
+      {e.description && (
         <div className="xrow-more">
           <div>
-            <p>{e.text}</p>
+            <p>{e.description}</p>
           </div>
         </div>
       )}
@@ -57,15 +56,15 @@ function XpRow({ e, i }: { e: Entry; i: number }) {
 export function Experience() {
   return (
     <section id="experience" className="wrap sec split sec-split">
-      <SectionHead num="02" label="Experience" title="Where I've *worked.*">
-        <p className="lead tx head-lead">Software engineer at DoddleSoft and co-founder of Doddle 3D, while mentoring developers at bdApps.</p>
+      <SectionHead num={num('experience')} label={EXPERIENCE.label} title={EXPERIENCE.title}>
+        {EXPERIENCE.lead ? <p className="lead tx head-lead">{EXPERIENCE.lead}</p> : null}
       </SectionHead>
       <div className="list">
-        {EXPERIENCE.map((g) => (
-          <div key={g.group}>
-            <div className="grp eyebrow tx">{g.group}</div>
+        {EXPERIENCE.groups.map((g) => (
+          <div key={g.name}>
+            <div className="grp eyebrow tx">{g.name}</div>
             {g.items.map((e, i) => (
-              <XpRow key={e.title} e={e} i={i} />
+              <XpRow key={`${e.role}·${e.org}`} e={e} i={i} />
             ))}
           </div>
         ))}
@@ -77,11 +76,11 @@ export function Experience() {
 export function Research() {
   return (
     <section id="research" className="wrap sec split sec-split">
-      <SectionHead num="03" label="Research" title="Catching *deepfakes.*">
-        <p className="lead tx head-lead">Two papers on detecting synthetic and manipulated video: one accepted at IEEE ICCIT 2026, one under review.</p>
+      <SectionHead num={num('research')} label={RESEARCH.label} title={RESEARCH.title}>
+        {RESEARCH.lead ? <p className="lead tx head-lead">{RESEARCH.lead}</p> : null}
       </SectionHead>
       <div className="list">
-        {RESEARCH.map((e) => (
+        {RESEARCH.papers.map((e) => (
           <Row key={e.title} e={e} />
         ))}
       </div>
@@ -92,23 +91,23 @@ export function Research() {
 export function Contests() {
   return (
     <section id="contests" className="wrap sec sec-col">
-      <SectionHead num="04" label="Competitive programming" title="Contests and *rankings.*" />
+      <SectionHead num={num('contests')} label={CONTESTS.label} title={CONTESTS.title} />
       <div className="cp-grid">
-        {CP_PROFILES.map((c, i) => (
+        {CONTESTS.profiles.map((c, i) => (
           <a key={c.site} {...ext(c.href)} className="cpt tx" style={vars({ '--i': i })}>
             <div className="cp-top">
               <span className="cp-site">{c.site}</span>
               <ArrowUpRight size={16} />
             </div>
             <div className="cp-big">
-              <span className="cp-num">{c.big}</span>
-              <span className="cp-sub">{c.sub}</span>
+              <span className="cp-num">{c.value}</span>
+              <span className="cp-sub">{c.caption}</span>
             </div>
             <dl className="cp-rows">
-              {c.rows.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
+              {c.rows.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
                 </div>
               ))}
             </dl>
@@ -117,12 +116,12 @@ export function Contests() {
         ))}
       </div>
       <div className="results">
-        {RESULTS.map(([contest, rank, field], i) => (
-          <div key={contest} className={i === 0 ? 'res tx res-top' : 'res tx'} style={vars({ '--i': i % 2 })}>
-            <span>{contest}</span>
+        {CONTESTS.results.map((r, i) => (
+          <div key={r.contest} className={i === 0 ? 'res tx res-top' : 'res tx'} style={vars({ '--i': i % 2 })}>
+            <span>{r.contest}</span>
             <span className="res-right">
-              <span className="mono res-field">{field}</span>
-              <span className="res-rank">{rank}</span>
+              <span className="mono res-field">{r.field}</span>
+              <span className="res-rank">{r.rank}</span>
             </span>
           </div>
         ))}
@@ -134,15 +133,15 @@ export function Contests() {
 export function Skills() {
   return (
     <section id="skills" className="wrap sec sec-col">
-      <SectionHead num="05" label="Skills" title="Tools I *work with.*" />
+      <SectionHead num={num('skills')} label={SKILLS.label} title={SKILLS.title} />
       <div className="skills">
-        {SKILLS.map(([h, items], i) => (
-          <div key={h} className="skill">
+        {SKILLS.groups.map((g, i) => (
+          <div key={g.name} className="skill">
             <span className="tx skill-h" style={vars({ '--i': i % 3 })}>
-              {h}
+              {g.name}
             </span>
             <ul className="tx" style={vars({ '--i': (i % 3) + 1 })}>
-              {items.map((x) => (
+              {g.items.map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ul>
@@ -156,10 +155,10 @@ export function Skills() {
 export function About() {
   return (
     <section id="about" className="wrap sec split sec-split">
-      <SectionHead num="06" label="About" title="A bit *about me.*" />
+      <SectionHead num={num('about')} label={ABOUT.label} title={ABOUT.title} />
       <div className="about">
         <p className="fill vel">
-          {STATEMENT.split(' ').map((w, i) => (
+          {ABOUT.statement.split(' ').map((w, i) => (
             <span key={i}>
               <span className="fw" style={vars({ '--i': i })}>
                 {w}
@@ -168,13 +167,13 @@ export function About() {
           ))}
         </p>
         <p className="lead tx" style={{ margin: 0 }}>
-          {ABOUT_TEXT}
+          {ABOUT.text}
         </p>
         <dl className="facts">
-          {FACTS.map(([k, v], i) => (
-            <div key={k} className="tx" style={vars({ '--i': i })}>
-              <dt className="mono">{k}</dt>
-              <dd>{v}</dd>
+          {ABOUT.facts.map((f, i) => (
+            <div key={f.label} className="tx" style={vars({ '--i': i })}>
+              <dt className="mono">{f.label}</dt>
+              <dd>{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -208,23 +207,16 @@ function CopyEmail() {
 }
 
 export function Contact() {
-  const profiles: [string, string][] = [
-    ['Codeforces', LINKS.codeforces],
-    ['AtCoder', LINKS.atcoder],
-    ['CodeChef', LINKS.codechef],
-    ['LeetCode', LINKS.leetcode],
-    ['HackerRank', LINKS.hackerrank],
-  ];
   return (
     <section id="contact" className="wrap sec contact">
-      <Label>07 — Contact</Label>
+      <Label>{`${num('contact')} — ${CONTACT.label}`}</Label>
       <h2 className="csg vel contact-h">
-        <Letters text="Let's work together." cls="cs" />
+        <Letters text={CONTACT.heading} cls="cs" />
       </h2>
-      <p className="lead tx contact-lead">Open to software engineering and AI engineering roles. Send a message and I'll get back to you.</p>
+      <p className="lead tx contact-lead">{CONTACT.lead}</p>
       <div className="tx contact-btns" style={vars({ '--i': 1 })}>
         <CopyEmail />
-        <a href={`tel:${LINKS.tel}`} className="mag btn btn-o btn-mono">
+        <a href={`tel:${TEL}`} className="mag btn btn-o btn-mono">
           {LINKS.phone}
         </a>
         <a {...ext(LINKS.linkedin)} className="mag btn btn-o">
@@ -235,17 +227,17 @@ export function Contact() {
         </a>
       </div>
       <div className="tx mono profiles" style={vars({ '--i': 2 })}>
-        {profiles.map(([t, h]) => (
-          <a key={t} {...ext(h)} className="ul">
-            {t} ↗
+        {CONTACT.profiles.map((p) => (
+          <a key={p.label} {...ext(p.href)} className="ul">
+            {p.label} ↗
           </a>
         ))}
       </div>
       <div aria-hidden="true" className="csg vel wordmark">
-        <Letters text={NAME} cls="cs" />
+        <Letters text={SITE.name} cls="cs" />
       </div>
       <footer className="foot">
-        <span className="mono">© {YEAR} {FULL_NAME}</span>
+        <span className="mono">© {YEAR} {SITE.fullName}</span>
         <a href="#top">
           <Roll>Back to top ↑</Roll>
         </a>

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { FULL_NAME, LINKS, NAV } from '../data/content';
+import { LINKS, NAV, SITE } from '../data/content';
 import { Moon, Roll, Sun } from './ui';
 import { vars } from '../lib/dom';
 
@@ -33,7 +33,7 @@ const Download = () => (
   </svg>
 );
 
-const NAV_IDS = new Set(NAV.map((n) => n.id));
+const NAV_IDS = new Set<string>(NAV.map((n) => n.id));
 
 /** Id of the nav section crossing the middle of the screen, or null (hero, or a section with no nav link). */
 function useActiveSection() {
@@ -125,9 +125,9 @@ export function Header() {
       <nav className="wrap topbar-in" aria-label="Main">
         <a href="#top" className="brand" onClick={close}>
           <span className="mono brand-mark" aria-hidden="true">
-            SR
+            {SITE.monogram}
           </span>
-          <Roll>{FULL_NAME}</Roll>
+          <Roll>{SITE.fullName}</Roll>
         </a>
         <div className="topbar-right">
           <div className="navlinks" ref={capRef}>
@@ -157,7 +157,7 @@ export function Header() {
         <div className="wrap">
           {NAV.map((n, i) => (
             <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'mlink on' : 'mlink'} aria-current={active === n.id ? 'location' : undefined} style={vars({ '--i': i })} onClick={() => { jump(n.id); close(); }}>
-              <span className="mono mlink-n">0{i + 1}</span>
+              <span className="mono mlink-n">{n.num}</span>
               {n.label}
             </a>
           ))}

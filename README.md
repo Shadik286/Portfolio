@@ -14,11 +14,14 @@ npm run lint
 
 ## Edit the content
 
-All text, links, projects, stats and contest results live in `src/data/content.ts`. Change them there; the components read from it.
+Everything the site shows lives in `src/data/content.json`: all text, links, projects, stats, contest results, the page title and share tags, and the paths of the images and the résumé. The components read it through `src/data/content.ts`, which also holds its TypeScript type.
 
-- **Résumé:** the CV lives at `public/Shadikur-Rahman-Shadik-Resume.pdf` (path in `LINKS.resume`). The Résumé buttons download it.
-- **Typed words in the hero:** `WORDS`. Keep each word short enough to fit on the line after "I build".
-- **Images:** `src/assets/` (photo and project screenshots).
+The usual way to edit it is the admin panel, [portfolio-admin](https://github.com/Shadik286/portfolio-admin). Publishing there commits `content.json` and any new files here, and Vercel deploys that commit. Pull before you change files locally. You can also edit the JSON by hand; afterwards, use **Load from GitHub** in the admin panel so its drafts pick up your edits.
+
+- **Images and files** live in `public/media/<hash>/<name>`, where `<hash>` is the first 12 hex digits of the file's SHA-256. Paths never change, so they are cached for a year (`vercel.json`).
+- **Résumé:** `links.resume`. The build also copies it to `/resume.pdf`, a link that stays the same when the CV changes; the old `/Shadikur-Rahman-Shadik-Resume.pdf` redirects there.
+- **Markup:** in section titles, `*word*` is drawn in the accent colour; in the hero intro, `**word**` is bold.
+- **Page title and share tags** in `index.html` are filled in from `site` at build time (`vite.config.ts`).
 
 ## How it is put together
 

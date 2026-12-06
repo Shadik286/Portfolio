@@ -4,7 +4,7 @@ import { Hero, Stats } from './components/Hero';
 import { Work } from './components/Work';
 import { About, Contact, Contests, Experience, Research, Skills } from './components/Sections';
 import { Rule } from './components/ui';
-import { WORDS } from './data/content';
+import { HERO } from './data/content';
 import { startMotion } from './motion/startMotion';
 
 export default function App() {
@@ -13,12 +13,12 @@ export default function App() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    let stop = startMotion(el, WORDS);
+    let stop = startMotion(el, HERO.typedWords);
     // dev only: after a hot update, re-bind motion so newly rendered elements are revealed
     const hot = import.meta.hot;
     const restart = () => {
       stop();
-      stop = startMotion(el, WORDS);
+      stop = startMotion(el, HERO.typedWords);
     };
     hot?.on('vite:afterUpdate', restart);
     return () => {

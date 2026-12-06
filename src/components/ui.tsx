@@ -56,6 +56,17 @@ export function Words({ text }: { text: string }) {
   );
 }
 
+/** Text where **word** is drawn bold */
+export function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? <b key={i}>{part.slice(2, -2)}</b> : <Fragment key={i}>{part}</Fragment>,
+      )}
+    </>
+  );
+}
+
 /** Mono eyebrow that types itself in */
 export function Label({ children }: { children: string }) {
   return (

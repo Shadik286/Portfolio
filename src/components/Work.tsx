@@ -1,36 +1,34 @@
-import { LINKS, PROJECTS } from '../data/content';
-import type { Project, ProjectArt } from '../data/content';
+import { WORK, num } from '../data/content';
+import type { Project } from '../data/content';
 import { ArrowUpRight, SectionHead } from './ui';
 import { ext, vars } from '../lib/dom';
 
-function Art({ kind }: { kind: ProjectArt }) {
-  if (kind === 'shop')
+/** The drawn card a project shows instead of a screenshot */
+function Art({ p }: { p: Project }) {
+  if (p.visual === 'metrics' && p.metrics)
     return (
       <div className="art art-shop">
-        <span className="mono artcap">load test · full data pull, before → after</span>
-        {[
-          ['Payload', '10 MB', '0.35 MB'],
-          ['Database time', '3–4 s', '90 ms'],
-          ['Worker CPU', '165–225 ms', '10–28 ms'],
-        ].map(([k, a, b]) => (
-          <div key={k} className="art-row">
-            <span className="art-key">{k}</span>
+        <span className="mono artcap">{p.metrics.caption}</span>
+        {p.metrics.rows.map((r) => (
+          <div key={r.label} className="art-row">
+            <span className="art-key">{r.label}</span>
             <span className="art-val">
-              <s>{a}</s> <span className="acc">{b}</span>
+              <s>{r.before}</s> <span className="acc">{r.after}</span>
             </span>
           </div>
         ))}
-        <span className="mono artcap">simulated day: 300 bills · 0 mismatches</span>
+        <span className="mono artcap">{p.metrics.footnote}</span>
       </div>
     );
+  const t = p.terminal ?? { method: '', path: '', note: '', items: [] };
   return (
     <div className="art art-bot mono">
       <span>
-        <span className="acc">GET</span> /search?q=deepfake+detection
+        <span className="acc">{t.method}</span> {t.path}
       </span>
-      <span style={{ color: 'var(--muted)' }}>→ querying 9 sources in parallel</span>
+      <span style={{ color: 'var(--muted)' }}>{t.note}</span>
       <div className="bot-grid">
-        {['arXiv', 'Semantic Scholar', 'OpenAlex', 'Crossref', 'PubMed Central', 'Europe PMC', 'CORE', 'DOAJ', 'DataCite'].map((s) => (
+        {t.items.map((s) => (
           <span key={s}>
             <span className="ok">✓</span> {s}
           </span>
@@ -53,7 +51,7 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
               <span className="mono mock-url">{p.url}</span>
             </div>
             <div className="mock-body">
-              {p.img ? <img className="shot" src={p.img} alt={`${p.name} screenshot`} width={1200} height={750} loading="lazy" decoding="async" /> : <Art kind={p.art!} />}
+              {p.visual === 'image' && p.image ? <img className="shot" src={p.image} alt={`${p.name} screenshot`} width={1200} height={750} loading="lazy" decoding="async" /> : <Art p={p} />}
             </div>
           </div>
         </div>
@@ -66,7 +64,7 @@ function ProjectCard({ p, n }: { p: Project; n: number }) {
           </div>
           {p.href ? <ArrowUpRight /> : null}
         </div>
-        <p className="card-desc">{p.desc}</p>
+        <p className="card-desc">{p.description}</p>
         <div className="tags">
           {p.tags.map((t) => (
             <span key={t} className="tag">
@@ -93,13 +91,13 @@ export function Work() {
   return (
     <section id="work" className="wrap sec sec-col">
       <div className="sec-top">
-        <SectionHead num="01" label="Selected work" title="Things I've *built.*" />
-        <a {...ext(LINKS.github)} className="ul tx sec-link">
-          All projects on GitHub ↗
+        <SectionHead num={num('work')} label={WORK.label} title={WORK.title} />
+        <a {...ext(WORK.linkHref)} className="ul tx sec-link">
+          {WORK.linkLabel} ↗
         </a>
       </div>
       <div className="cards">
-        {PROJECTS.map((p, n) => (
+        {WORK.projects.map((p, n) => (
           <ProjectCard key={p.name} p={p} n={n} />
         ))}
       </div>

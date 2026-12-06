@@ -1,0 +1,530 @@
+{
+  "site": {
+    "title": "Shadik Rahman — AI / Software Engineer",
+    "description": "Shadik Rahman, AI / software engineer from Sylhet, Bangladesh. Builds Flutter and React apps, REST APIs and RAG pipelines. Codeforces Specialist and ICPC Dhaka Regionalist.",
+    "shareTitle": "Shadik Rahman — AI / Software Engineer",
+    "shareDescription": "Flutter and React apps, REST APIs and RAG pipelines. Codeforces Specialist and ICPC Dhaka Regionalist.",
+    "name": "Shadik Rahman",
+    "fullName": "MD. Shadikur Rahman Shadik",
+    "monogram": "SR"
+  },
+  "links": {
+    "email": "rahmansadik286@gmail.com",
+    "phone": "+880 1817 932639",
+    "github": "https://github.com/Shadik286",
+    "linkedin": "https://www.linkedin.com/in/shadikrahman286",
+    "resume": "/media/a72d4895834c/Shadikur-Rahman-Shadik-Resume.pdf"
+  },
+  "hero": {
+    "status": "Open to software & AI engineering roles · Sylhet, Bangladesh",
+    "greeting": "Hi, I'm Shadik.",
+    "typedPrefix": "I build",
+    "typedWords": [
+      "React apps.",
+      "Flutter apps.",
+      "REST APIs.",
+      "RAG pipelines.",
+      "real-time apps."
+    ],
+    "intro": "AI / software engineer and Computer Science graduate. I build complete applications end to end, from **Flutter** and **React** screens to **REST APIs**, **PostgreSQL** and **LLM features**.",
+    "badges": [
+      {
+        "icon": "star",
+        "label": "Codeforces Specialist",
+        "href": "https://codeforces.com/profile/sdKrhMn286"
+      },
+      {
+        "icon": "trophy",
+        "label": "ICPC Dhaka Regionalist 2025",
+        "href": "#contests"
+      }
+    ],
+    "primaryButton": "See my work",
+    "secondaryButton": "Get in touch",
+    "photo": "/media/f6e105525a2b/photo.jpg",
+    "photoAlt": "Shadik Rahman at the ICPC Asia Dhaka Regional 2025",
+    "photoCaption": "ICPC Asia Dhaka Regional 2025"
+  },
+  "stats": [
+    {
+      "value": 1577,
+      "prefix": "",
+      "suffix": "",
+      "label": "Codeforces max rating, Specialist"
+    },
+    {
+      "value": 1853,
+      "prefix": "",
+      "suffix": "",
+      "label": "Problems solved on Codeforces"
+    },
+    {
+      "value": 61,
+      "prefix": "",
+      "suffix": "st",
+      "label": "of 310+ teams at ICPC Asia Dhaka Regional 2025"
+    },
+    {
+      "value": 78,
+      "prefix": "3.",
+      "suffix": "",
+      "label": "CGPA out of 4.00, B.Sc. in CSE"
+    }
+  ],
+  "work": {
+    "nav": "Work",
+    "label": "Selected work",
+    "title": "Things I've *built.*",
+    "linkLabel": "All projects on GitHub",
+    "linkHref": "https://github.com/Shadik286",
+    "projects": [
+      {
+        "name": "Renten",
+        "badge": "Live",
+        "href": "https://androidcontentapp.xyz/SDKRenten/",
+        "url": "androidcontentapp.xyz/SDKRenten",
+        "visual": "image",
+        "image": "/media/384c0f2ef889/renten.jpg",
+        "description": "Property management for landlords: units, tenants, rent and expenses in one Android app. 13 Flutter screens on a 42-endpoint API and a 23-table PostgreSQL database, with bKash subscription billing, biometric unlock, and Bangla and English.",
+        "tags": [
+          "Flutter",
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "name": "POS system for a Wholesale Shop at Mohajan Potti, Sylhet",
+        "badge": "Client work",
+        "href": "",
+        "url": "Private · client project",
+        "visual": "image",
+        "image": "/media/acc06aa0da3b/shop.jpg",
+        "metrics": {
+          "caption": "load test · full data pull, before → after",
+          "rows": [
+            {
+              "label": "Payload",
+              "before": "10 MB",
+              "after": "0.35 MB"
+            },
+            {
+              "label": "Database time",
+              "before": "3–4 s",
+              "after": "90 ms"
+            },
+            {
+              "label": "Worker CPU",
+              "before": "165–225 ms",
+              "after": "10–28 ms"
+            }
+          ],
+          "footnote": "simulated day: 300 bills · 0 mismatches"
+        },
+        "description": "Billing, printed receipts, stock, customer dues and owner approvals for a wholesale grocery shop in Sylhet, handed over four weeks after the first commit. Live updates over WebSockets, business rules in PL/pgSQL, and tills that keep working offline.",
+        "tags": [
+          "Next.js",
+          "Cloudflare Workers",
+          "Supabase",
+          "WebSockets",
+          "Playwright"
+        ]
+      },
+      {
+        "name": "Study mAIte",
+        "badge": "Live",
+        "href": "https://androidcontentapp.xyz/SDKStudyMaiteNB/",
+        "url": "androidcontentapp.xyz/SDKStudyMaiteNB",
+        "visual": "image",
+        "image": "/media/b725920286a1/maite.jpg",
+        "description": "An AI study assistant that turns lecture PDFs into editable notes, quizzes and study plans. A RAG pipeline with fastembed, pgvector and Gemini behind a FastAPI service, with a Flutter app and real progress tracking.",
+        "tags": [
+          "FastAPI",
+          "pgvector",
+          "Gemini",
+          "Flutter",
+          "Docker"
+        ]
+      },
+      {
+        "name": "TuitionBD",
+        "badge": "Live",
+        "href": "https://tution-mediabd.vercel.app/",
+        "url": "tution-mediabd.vercel.app",
+        "visual": "image",
+        "image": "/media/6bcccf1b62d3/tuition.jpg",
+        "description": "A two-sided tuition marketplace: guardians post jobs, verified tutors bid, and a phone number is shared only after a bid is accepted. Chat, ratings, rate limiting with IP bans, and end-to-end tests on Neon branches.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "FastAPI",
+          "PostgreSQL",
+          "Neon"
+        ]
+      },
+      {
+        "name": "Researchers-Bot",
+        "badge": "Open source",
+        "href": "https://github.com/Shadik286/Researchers-Bot",
+        "url": "github.com/Shadik286/Researchers-Bot",
+        "visual": "terminal",
+        "terminal": {
+          "method": "GET",
+          "path": "/search?q=deepfake+detection",
+          "note": "→ querying 9 sources in parallel",
+          "items": [
+            "arXiv",
+            "Semantic Scholar",
+            "OpenAlex",
+            "Crossref",
+            "PubMed Central",
+            "Europe PMC",
+            "CORE",
+            "DOAJ",
+            "DataCite"
+          ]
+        },
+        "description": "An academic paper discovery API that searches nine scholarly sources at once and links only to legal full text. Retries, circuit breaking and caching on plain node:http, with zero runtime dependencies.",
+        "tags": [
+          "Node.js",
+          "TypeScript",
+          "REST"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "nav": "Experience",
+    "label": "Experience",
+    "title": "Where I've *worked.*",
+    "lead": "Software engineer at DoddleSoft and co-founder of Doddle 3D, while mentoring developers at bdApps.",
+    "groups": [
+      {
+        "name": "Work",
+        "items": [
+          {
+            "role": "Co-founder",
+            "org": "Doddle 3D",
+            "href": "",
+            "dates": "Dec 2026 — Now",
+            "description": "Design the 3D models and handle marketing."
+          },
+          {
+            "role": "Software Engineer",
+            "org": "DoddleSoft",
+            "href": "https://www.doddle.software/",
+            "dates": "Nov 2026 — Now",
+            "description": ""
+          },
+          {
+            "role": "Mentor, Developer Team",
+            "org": "BDApps Sylhet Region",
+            "href": "https://www.linkedin.com/company/bdapps/posts/?feedView=all",
+            "dates": "May 2025 — Now",
+            "description": "Guide Campus Ambassadors, She Squad leaders and developers building web and Android apps, and train them on bdApps API integration, hosting and cloud deployment."
+          },
+          {
+            "role": "Campus Ambassador",
+            "org": "BdApps",
+            "href": "https://www.linkedin.com/company/bdapps/posts/?feedView=all",
+            "dates": "Feb 2024 — Jan 2025",
+            "description": "Promoted the bdApps platform among students and helped peers with API integration and app deployment."
+          }
+        ]
+      },
+      {
+        "name": "Leadership",
+        "items": [
+          {
+            "role": "General Secretary",
+            "org": "SEC Programming Club",
+            "href": "https://www.facebook.com/SECProgrammingClub",
+            "dates": "Sep 2025 — Aug 2026",
+            "description": "Also Management Coordinator of the CSE Society at Sylhet Engineering College."
+          },
+          {
+            "role": "Joint Secretary & CP Trainer",
+            "org": "SEC Programming Club",
+            "href": "https://www.facebook.com/SECProgrammingClub",
+            "dates": "Feb 2025 — Nov 2025",
+            "description": "Trained the intermediate group of competitive programmers."
+          },
+          {
+            "role": "CP Trainer",
+            "org": "SEC Programming Club",
+            "href": "https://www.facebook.com/SECProgrammingClub",
+            "dates": "Feb 2023 — Feb 2024",
+            "description": "Taught beginners and organised workshops and on-site contests."
+          }
+        ]
+      },
+      {
+        "name": "Education",
+        "items": [
+          {
+            "role": "B.Sc. (Engg.) in CSE",
+            "org": "Sylhet Engineering College",
+            "href": "",
+            "dates": "Feb 2022 — Aug 2026",
+            "description": "Graduated with a CGPA of 3.78 out of 4.00."
+          }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "nav": "Research",
+    "label": "Research",
+    "title": "Catching *deepfakes.*",
+    "lead": "Two papers on detecting synthetic and manipulated video: one accepted at IEEE ICCIT 2026, one under review.",
+    "papers": [
+      {
+        "status": "Accepted · IEEE ICCIT 2026",
+        "title": "TRICON-AV: Tri-Level Consistency Modelling for Audio-Visual Deepfake Detection",
+        "description": "Accepted at the 29th International Conference on Computer and Information Technology (IEEE ICCIT 2026). My undergraduate thesis: multimodal deep learning in PyTorch, with Mashudur Rahman Mahi. Supervised by Nayan Kumar Nath and Dr. Hira Lal Gope."
+      },
+      {
+        "status": "Under review",
+        "title": "GenDet-M: A Multimodal Ensemble Architecture for Detecting High-Fidelity Synthetic Videos",
+        "description": "Co-author. Submitted to Neural Computing and Applications, Springer Nature (Q1)."
+      }
+    ]
+  },
+  "contests": {
+    "nav": "Contests",
+    "label": "Competitive programming",
+    "title": "Contests and *rankings.*",
+    "profiles": [
+      {
+        "site": "Codeforces",
+        "handle": "@sdKrhMn286",
+        "href": "https://codeforces.com/profile/sdKrhMn286",
+        "value": "1577",
+        "caption": "max rating · Specialist",
+        "rows": [
+          {
+            "label": "Problems solved",
+            "value": "1,853"
+          },
+          {
+            "label": "Rated contests",
+            "value": "168"
+          },
+          {
+            "label": "Competing since",
+            "value": "2022"
+          }
+        ]
+      },
+      {
+        "site": "AtCoder",
+        "handle": "@sadik286",
+        "href": "https://atcoder.jp/users/sadik286",
+        "value": "965",
+        "caption": "rating · 6 Kyu",
+        "rows": [
+          {
+            "label": "Accepted",
+            "value": "284"
+          },
+          {
+            "label": "Rated contests",
+            "value": "45"
+          }
+        ]
+      },
+      {
+        "site": "CodeChef",
+        "handle": "@shadik286",
+        "href": "https://www.codechef.com/users/shadik286",
+        "value": "1712",
+        "caption": "highest rating",
+        "rows": [
+          {
+            "label": "Stars",
+            "value": "3★"
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "contest": "ICPC Asia Dhaka Regional 2025",
+        "rank": "61st",
+        "field": "of 310+ teams"
+      },
+      {
+        "contest": "Meta Hacker Cup 2023",
+        "rank": "2,954th",
+        "field": "global, Round 2"
+      },
+      {
+        "contest": "CUET IUPC 2025",
+        "rank": "27th",
+        "field": "of 130+"
+      },
+      {
+        "contest": "MU IUPC 2025",
+        "rank": "29th",
+        "field": "of 90+"
+      },
+      {
+        "contest": "DUET IUPC 2025",
+        "rank": "30th",
+        "field": "of 130+"
+      },
+      {
+        "contest": "SUST IUPC 2026",
+        "rank": "48th",
+        "field": "of 130"
+      },
+      {
+        "contest": "AUST IUPC 2025",
+        "rank": "50th",
+        "field": "of 130+"
+      },
+      {
+        "contest": "UU IUPC 2025",
+        "rank": "56th",
+        "field": "of 120+"
+      },
+      {
+        "contest": "UIU IUPC 2025",
+        "rank": "71st",
+        "field": "of 160+"
+      },
+      {
+        "contest": "BUET IUPC 2024",
+        "rank": "91st",
+        "field": ""
+      },
+      {
+        "contest": "SEC IUJPC 2022",
+        "rank": "45th",
+        "field": ""
+      }
+    ]
+  },
+  "skills": {
+    "nav": "Skills",
+    "label": "Skills",
+    "title": "Tools I *work with.*",
+    "groups": [
+      {
+        "name": "Languages",
+        "items": [
+          "C",
+          "C++",
+          "Java",
+          "Python",
+          "JavaScript",
+          "TypeScript",
+          "Dart"
+        ]
+      },
+      {
+        "name": "Frontend & mobile",
+        "items": [
+          "React",
+          "Next.js",
+          "Flutter",
+          "Tailwind CSS",
+          "HTML & CSS"
+        ]
+      },
+      {
+        "name": "Backend",
+        "items": [
+          "Node.js",
+          "FastAPI",
+          "NestJS",
+          "Prisma",
+          "REST APIs",
+          "JWT, OAuth 2.0"
+        ]
+      },
+      {
+        "name": "Databases",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "pgvector",
+          "ChromaDB",
+          "Supabase"
+        ]
+      },
+      {
+        "name": "AI & ML",
+        "items": [
+          "PyTorch",
+          "CNN, ANN",
+          "RAG",
+          "LLM APIs",
+          "NumPy, Pandas",
+          "scikit-learn"
+        ]
+      },
+      {
+        "name": "Tools & cloud",
+        "items": [
+          "Git, GitHub",
+          "Docker",
+          "Vercel",
+          "Cloudflare Workers",
+          "cPanel",
+          "Cloudinary"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "nav": "About",
+    "label": "About",
+    "title": "A bit *about me.*",
+    "statement": "I build products end to end, from the first screen to the database, and competitive programming taught me to make them correct first, then fast.",
+    "text": "I'm based in Sylhet and studied Computer Science and Engineering at Sylhet Engineering College. Alongside my own projects I mentor developers for bdApps and help run the college programming club. I'm looking for a software engineering or AI engineering role.",
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Sylhet, Bangladesh"
+      },
+      {
+        "label": "Interested in",
+        "value": "RAG, LLM APIs, vector databases"
+      },
+      {
+        "label": "Speaks",
+        "value": "Bangla, English"
+      }
+    ]
+  },
+  "contact": {
+    "nav": "Contact",
+    "label": "Contact",
+    "heading": "Let's work together.",
+    "lead": "Open to software engineering and AI engineering roles. Send a message and I'll get back to you.",
+    "profiles": [
+      {
+        "label": "Codeforces",
+        "href": "https://codeforces.com/profile/sdKrhMn286"
+      },
+      {
+        "label": "AtCoder",
+        "href": "https://atcoder.jp/users/sadik286"
+      },
+      {
+        "label": "CodeChef",
+        "href": "https://www.codechef.com/users/shadik286"
+      },
+      {
+        "label": "LeetCode",
+        "href": "https://leetcode.com/rahmansadik286"
+      },
+      {
+        "label": "HackerRank",
+        "href": "https://www.hackerrank.com/rahmansadik286"
+      }
+    ]
+  }
+}
