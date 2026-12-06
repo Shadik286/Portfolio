@@ -5,6 +5,7 @@ import { Work } from './components/Work';
 import { About, Contact, Contests, Experience, Research, Skills } from './components/Sections';
 import { Rule } from './components/ui';
 import { HERO } from './data/content';
+import { countVisits } from './lib/visits';
 import { startMotion } from './motion/startMotion';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
       stop = startMotion(el, HERO.typedWords);
     };
     hot?.on('vite:afterUpdate', restart);
+    countVisits();
     return () => {
       hot?.off('vite:afterUpdate', restart);
       stop();

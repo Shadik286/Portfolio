@@ -23,6 +23,10 @@ The usual way to edit it is the admin panel, [portfolio-admin](https://github.co
 - **Markup:** in section titles, `*word*` is drawn in the accent colour; in the hero intro, `**word**` is bold.
 - **Page title and share tags** in `index.html` are filled in from `site` at build time (`vite.config.ts`).
 
+## Visits
+
+`src/lib/visits.ts` counts visits for the admin panel's dashboard (only the owner sees the numbers; the site shows none). It sends small `sendBeacon` messages to the admin's `/api/v` once the page is idle: the visit, which sections were read, outbound clicks and time on page. No cookies; the id lasts as long as the tab. It does nothing in local builds unless `VITE_STATS_URL` points at a test endpoint. Open the site with `?notrack=1` to stop counting your own visits in that browser.
+
 ## How it is put together
 
 | Path | What it holds |
